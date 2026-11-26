@@ -204,17 +204,27 @@ read-back — without secrets.
 
 ## Keeping this skill current
 
-When a live call contradicts this skill or its references (wrong field,
-invalid request shape, missing error state, divergence from official
-documentation), that is a bug in the skill, not an exception to route
-around. Verify the correct behavior against a real (read-only) call, fix
-the skill, and record the change. Record: the exact request, the exact
-response, and the verification date; add a short regression scenario so the
-error does not come back. When both sources disagree, cite the live
-verification and the official documentation link and state how they
-differ. Re-verify local references against release notes before critical
-work if they are more than ~14 days old. Never record real account IDs,
-client data or credentials in skill files.
+When a live call contradicts this skill or its references — a wrong field,
+an invalid request shape, a missing error state, an operation that no longer
+works, or a divergence from official documentation — treat it as a defect in
+the skill, not an exception to route around. In that situation:
+
+1. **Report it.** State clearly that the skill needs fixing: what the skill
+   says, what actually happened, and the exact request and response
+   (sanitized of secrets and account IDs) with the date.
+2. **Check the official documentation.** Find how the API actually behaves
+   in the platform's official docs, and when practical confirm it with a
+   real (read-only) call. When the live behavior and the docs disagree,
+   cite both and state how they differ.
+3. **Ask before fixing.** Explicitly ask whether the skill should be fixed,
+   and wait for the answer. Never edit skill files unprompted.
+4. **If approved:** apply the minimal fix, add a short regression scenario
+   so the error does not return, and report which file and section changed
+   and what it said before.
+
+Re-verify local references against release notes before critical work if
+they are more than ~14 days old. Never record real account IDs, client
+data, performance numbers or credentials in skill files.
 
 **Last verified against v26.0 on 2026-10-26:**
 

@@ -331,19 +331,26 @@ the missing credential, and the exact request and response.
 
 ## Keeping this skill current
 
-When a live call contradicts this skill or its references (wrong field,
-invalid request shape, missing error state, divergence from official
-documentation), that is a bug in the skill, not an exception to route
-around. Verify the correct behavior against a real (read-only) call, fix
-the skill, and record the change. When the live behavior diverges from
-official documentation, record both sources (live-verified vs. the docs
-link) and how they differ, and add a short reproduction case as a
-regression scenario so the error does not return. After a significant,
-documented API error or new behavior, propose a safe minimal diff to the
-skill backed by the official source. Re-verify local references against
-release notes before critical work if they are more than ~14 days old.
-Edit skill files only with an explicit instruction in the current step —
-the same threshold as an account mutation. Never record real account IDs,
-client data, performance numbers or credentials in skill files.
+When a live call contradicts this skill or its references — a wrong field,
+an invalid request shape, a missing error state, an operation that no longer
+works, or a divergence from official documentation — treat it as a defect in
+the skill, not an exception to route around. In that situation:
+
+1. **Report it.** State clearly that the skill needs fixing: what the skill
+   says, what actually happened, and the exact request and response
+   (sanitized of secrets and account IDs) with the date.
+2. **Check the official documentation.** Find how the API actually behaves
+   in the platform's official docs, and when practical confirm it with a
+   real (read-only) call. When the live behavior and the docs disagree,
+   cite both and state how they differ.
+3. **Ask before fixing.** Explicitly ask whether the skill should be fixed,
+   and wait for the answer. Never edit skill files unprompted.
+4. **If approved:** apply the minimal fix, add a short regression scenario
+   so the error does not return, and report which file and section changed
+   and what it said before.
+
+Re-verify local references against release notes before critical work if
+they are more than ~14 days old. Never record real account IDs, client
+data, performance numbers or credentials in skill files.
 
 **Last verified against v26 on 2026-10-20:** `customers:listAccessibleCustomers` (`200`); `googleAds:search` (MCC metadata, `customer_client` hierarchy, child-account metrics `DURING YESTERDAY`); `googleAds:searchStream` (`200`); `pageSize` rejected with `PAGE_SIZE_NOT_SUPPORTED` (fixed 10,000-row page); child-account access under an MCC with the manager account as `login-customer-id` (in proxy setups injected by the proxy, which silently overwrites inbound values); `googleAds:mutate` request shape (`mutateOperations`; `operations` returns `400 INVALID_ARGUMENT`) — the verification environment had read-only access, so the write path was verified to request-shape level only (`403 ACTION_NOT_PERMITTED` on writes).
