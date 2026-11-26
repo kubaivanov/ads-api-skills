@@ -119,20 +119,20 @@ to the ad group (`budget_in_micro_currency`).
 
 | Field | Required | Optional | Note |
 | --- | --- | --- | --- |
-| `name` | ✅ | | Campaign name. |
-| `objective_type` | ✅ | | Create without it fails with **400**. Full enum in Objective simplification below. |
-| `status` | | ✅ | Default `ACTIVE` — always send `PAUSED` explicitly on create. |
-| `daily_spend_cap` / `lifetime_spend_cap` | | ✅ | For CBO exactly **one** is required; mutually exclusive; **microcurrency**; `lifetime_spend_cap` requires `end_time`. |
-| `is_campaign_budget_optimization` | | ✅ | Default `true`. |
-| `is_flexible_daily_budgets` | | ✅ | Default `false`; works only with CBO + `daily_spend_cap`. |
-| `intended_promotion_type` | | ✅ | `STANDARD_AD` \| `CATALOG` \| `LEGACY`; default per Objective simplification; immutable outside draft. |
-| `start_time` / `end_time` | | ✅ | Unix timestamp in seconds. |
-| `default_ad_group_budget_in_micro_currency` | | ✅ | Transition CBO → non-CBO. |
-| `is_performance_plus` | | ✅ | Default `false`; immutable outside draft. |
-| `is_top_of_search` | | ✅ | Default `false`; restricted; only `CONSIDERATION`/`WEB_CONVERSION`/`CATALOG_SALES`; immutable outside draft. |
-| `bid_options` | | ✅ | `CampaignBidOptionsCreate` — bid multipliers. |
-| `tracking_urls` | | ✅ | Tracking URL object keyed by event. |
-| `ad_account_id` | | ✅ | In the body only for a Business Account shared account. |
+| `name` | Yes | | Campaign name. |
+| `objective_type` | Yes | | Create without it fails with **400**. Full enum in Objective simplification below. |
+| `status` | | Yes | Default `ACTIVE` — always send `PAUSED` explicitly on create. |
+| `daily_spend_cap` / `lifetime_spend_cap` | | Yes | For CBO exactly **one** is required; mutually exclusive; **microcurrency**; `lifetime_spend_cap` requires `end_time`. |
+| `is_campaign_budget_optimization` | | Yes | Default `true`. |
+| `is_flexible_daily_budgets` | | Yes | Default `false`; works only with CBO + `daily_spend_cap`. |
+| `intended_promotion_type` | | Yes | `STANDARD_AD` \| `CATALOG` \| `LEGACY`; default per Objective simplification; immutable outside draft. |
+| `start_time` / `end_time` | | Yes | Unix timestamp in seconds. |
+| `default_ad_group_budget_in_micro_currency` | | Yes | Transition CBO → non-CBO. |
+| `is_performance_plus` | | Yes | Default `false`; immutable outside draft. |
+| `is_top_of_search` | | Yes | Default `false`; restricted; only `CONSIDERATION`/`WEB_CONVERSION`/`CATALOG_SALES`; immutable outside draft. |
+| `bid_options` | | Yes | `CampaignBidOptionsCreate` — bid multipliers. |
+| `tracking_urls` | | Yes | Tracking URL object keyed by event. |
+| `ad_account_id` | | Yes | In the body only for a Business Account shared account. |
 
 ### Ad group — POST /ad_accounts/{ad_account_id}/ad_groups
 
@@ -182,23 +182,23 @@ campaign, do not send `budget_in_micro_currency`.
 
 | Field | Required | Optional | Note |
 | --- | --- | --- | --- |
-| `campaign_id` | ✅ | | |
-| `name` | ✅ | | |
-| `billable_event` | ✅ | | `CLICKTHROUGH` \| `IMPRESSION` \| `VIDEO_V_50_MRC`; update only in draft. |
-| `status` | | ✅ | Default `ACTIVE` — always send `PAUSED` explicitly on create. |
-| `budget_in_micro_currency` | ✅ non-CBO | | Required for non-CBO; do not send with CBO. |
-| `budget_type` | | ✅ | Default `DAILY`; `LIFETIME` requires `end_time`; with CBO only `CBO_ADGROUP`; update only in draft. |
-| `bid_in_micro_currency` | ✅ for combinations | | Required for `AWARENESS`/`IMPRESSION`, `CONSIDERATION`/`CLICKTHROUGH`, `CATALOG_SALES`/`CLICKTHROUGH`; microcurrency. |
-| `bid_strategy_type` | | ✅ | `AUTOMATIC_BID` \| `MAX_BID` \| `TARGET_AVG`. |
-| `pacing_delivery_type` | | ✅ | Default `STANDARD`; with CBO only `STANDARD`. |
-| `placement_group` | | ✅ | Default `ALL`; `SEARCH` \| `BROWSE` \| `OTHER`. |
-| `targeting_spec` | | ✅ | Keys in the Keywords and targeting section; `AUDIENCE_INCLUDE`/`AUDIENCE_EXCLUDE` take audience IDs. |
-| `targeting_template_ids` | | ✅ | Max 1; mutually exclusive with `targeting_spec`, `tracking_urls`, `auto_targeting_enabled`, `placement_group`. |
-| `auto_targeting_enabled` | | ✅ | Default `true` (Performance+ targeting). |
-| `optimization_goal_metadata` | ✅ `WEB_CONVERSION` | | See above; practically necessary for `SALES`/`LEADS`. |
-| `start_time` / `end_time` | | ✅ | Unix seconds; must fit inside the campaign schedule. |
-| `lifetime_frequency_cap` | | ✅ | Only CPM (`billable_event: IMPRESSION`); requires `end_time`. |
-| `tracking_urls`, `is_creative_optimization` | | ✅ | |
+| `campaign_id` | Yes | | |
+| `name` | Yes | | |
+| `billable_event` | Yes | | `CLICKTHROUGH` \| `IMPRESSION` \| `VIDEO_V_50_MRC`; update only in draft. |
+| `status` | | Yes | Default `ACTIVE` — always send `PAUSED` explicitly on create. |
+| `budget_in_micro_currency` | Yes non-CBO | | Required for non-CBO; do not send with CBO. |
+| `budget_type` | | Yes | Default `DAILY`; `LIFETIME` requires `end_time`; with CBO only `CBO_ADGROUP`; update only in draft. |
+| `bid_in_micro_currency` | Yes for combinations | | Required for `AWARENESS`/`IMPRESSION`, `CONSIDERATION`/`CLICKTHROUGH`, `CATALOG_SALES`/`CLICKTHROUGH`; microcurrency. |
+| `bid_strategy_type` | | Yes | `AUTOMATIC_BID` \| `MAX_BID` \| `TARGET_AVG`. |
+| `pacing_delivery_type` | | Yes | Default `STANDARD`; with CBO only `STANDARD`. |
+| `placement_group` | | Yes | Default `ALL`; `SEARCH` \| `BROWSE` \| `OTHER`. |
+| `targeting_spec` | | Yes | Keys in the Keywords and targeting section; `AUDIENCE_INCLUDE`/`AUDIENCE_EXCLUDE` take audience IDs. |
+| `targeting_template_ids` | | Yes | Max 1; mutually exclusive with `targeting_spec`, `tracking_urls`, `auto_targeting_enabled`, `placement_group`. |
+| `auto_targeting_enabled` | | Yes | Default `true` (Performance+ targeting). |
+| `optimization_goal_metadata` | Yes `WEB_CONVERSION` | | See above; practically necessary for `SALES`/`LEADS`. |
+| `start_time` / `end_time` | | Yes | Unix seconds; must fit inside the campaign schedule. |
+| `lifetime_frequency_cap` | | Yes | Only CPM (`billable_event: IMPRESSION`); requires `end_time`. |
+| `tracking_urls`, `is_creative_optimization` | | Yes | |
 
 ### Ad — POST /ad_accounts/{ad_account_id}/ads
 
@@ -221,16 +221,16 @@ campaign, do not send `budget_in_micro_currency`.
 
 | Field | Required | Optional | Note |
 | --- | --- | --- | --- |
-| `ad_group_id` | ✅ | | |
-| `pin_id` | ✅ | | An existing Pin; how to obtain one without upload, see Gotchas (pin_id). |
-| `creative_type` | ✅ | | `REGULAR` \| `VIDEO` \| `SHOPPING` \| `CAROUSEL` \| `MAX_VIDEO` \| `COLLECTION` \| `IDEA` \| `SHOWCASE` \| `QUIZ` \| `COLLAGE` \| `MAX_WIDTH_REGULAR_COLLECTION` \| `MAX_WIDTH_VIDEO_COLLECTION` \| `APP`; `SHOP_THE_PIN` deprecated → `COLLECTION`. |
-| `status` | | ✅ | Default `ACTIVE` — always send `PAUSED` explicitly on create. |
-| `destination_url` | | ✅ | Destination URL. |
-| `name` | | ✅ | Max 255 characters. |
-| `click_tracking_url` / `view_tracking_url` | | ✅ | |
-| `ios_deep_link` / `android_deep_link`, `carousel_*` | | ✅ | Deeplinks and carousel fields. |
-| `lead_form_id` | | ✅ | Lead ads. |
-| `customizable_cta_type` | | ✅ | CTA button enum (`LEARN_MORE`, `SHOP_NOW`, …). |
+| `ad_group_id` | Yes | | |
+| `pin_id` | Yes | | An existing Pin; how to obtain one without upload, see Gotchas (pin_id). |
+| `creative_type` | Yes | | `REGULAR` \| `VIDEO` \| `SHOPPING` \| `CAROUSEL` \| `MAX_VIDEO` \| `COLLECTION` \| `IDEA` \| `SHOWCASE` \| `QUIZ` \| `COLLAGE` \| `MAX_WIDTH_REGULAR_COLLECTION` \| `MAX_WIDTH_VIDEO_COLLECTION` \| `APP`; `SHOP_THE_PIN` deprecated → `COLLECTION`. |
+| `status` | | Yes | Default `ACTIVE` — always send `PAUSED` explicitly on create. |
+| `destination_url` | | Yes | Destination URL. |
+| `name` | | Yes | Max 255 characters. |
+| `click_tracking_url` / `view_tracking_url` | | Yes | |
+| `ios_deep_link` / `android_deep_link`, `carousel_*` | | Yes | Deeplinks and carousel fields. |
+| `lead_form_id` | | Yes | Lead ads. |
+| `customizable_cta_type` | | Yes | CTA button enum (`LEARN_MORE`, `SHOP_NOW`, …). |
 
 ### Update — PATCH (campaign / ad group / ad)
 
