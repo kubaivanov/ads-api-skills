@@ -6,6 +6,10 @@ these against live ad accounts.
 ## Structure
 
 - One platform per skill, in `skills/<platform>-ads-api/`.
+- `skills/ads-api-setup/` is the single exception: it is the install and
+  onboarding skill, not a platform. It never calls an ad API, never asks for
+  a credential, and keeps the same safety rules. Changes to it affect every
+  newcomer, so test the five steps in order before opening a PR.
 - `SKILL.md` is the entry point: YAML frontmatter (`name`, `description`),
   then the canonical skeleton from
   [docs/SKILL_TEMPLATE.md](docs/SKILL_TEMPLATE.md) — Authentication, Modes,

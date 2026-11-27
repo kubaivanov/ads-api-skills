@@ -3,7 +3,9 @@
 ## 1.0.0 — 2026-11-26
 
 Initial public release: seven ads-platform API skills, ported from a
-private production setup and rewritten for public use.
+private production setup and rewritten for public use, plus
+`ads-api-setup` — the install-and-onboarding skill that takes a newcomer
+from folder to a first verified read-only report.
 
 | Skill | API | Last verified |
 | --- | --- | --- |

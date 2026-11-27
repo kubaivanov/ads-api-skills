@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Ads API Connection">
+  <rect width="128" height="128" rx="30" fill="#edf2fe"/>
+  <path d="M36 44v40M36 44h15M36 84h15" fill="none" stroke="#33303e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M92 44v40M92 44H77M92 84H77" fill="none" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round"/>
+</svg>
