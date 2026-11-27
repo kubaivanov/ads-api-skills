@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-11-27
+
+README: state the write path explicitly. The skills were never read-only —
+reporting is the default, and approved changes are documented per platform.
+
 ## 1.0.0 — 2026-11-26
 
 Initial public release: seven ads-platform API skills, ported from a

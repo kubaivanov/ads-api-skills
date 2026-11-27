@@ -4,7 +4,8 @@
 
 # Ads API Skills
 
-**Seven Agent Skills that let an agent work a live ad account through the platform's own API — read-only until you say otherwise.**
+**Seven Agent Skills that read a live ad account through the platform's own
+API — and change it only when you approve.**
 
 [![Platforms](https://img.shields.io/badge/platforms-7-1d4ed8)](#catalog)
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-1d4ed8)](https://agentskills.io)
@@ -81,13 +82,35 @@ Read-back: campaign_budget.amount_micros after apply
 Open:      waiting for your approval to execute
 ```
 
+## It writes, too — when you ask
+
+These are not read-only skills. Every platform skill documents the write path
+as thoroughly as the read path: create campaigns, ad groups, ads and budgets;
+upload creative and assets; edit targeting, bids and schedules; change
+statuses; build audiences and catalogs. Read-only is the default because most
+sessions are reporting — not because writes are missing.
+
+What separates this from "just let it call the API" is that a write needs
+you:
+
+| Mode | What happens | What you get |
+| --- | --- | --- |
+| `report` | read-only calls only | numbers with period, timezone, currency and data limitations |
+| `draft` | nothing is sent | endpoint, payload, entity IDs, before/after diff, ceilings, rollback — and the line "no API call was made" |
+| `execute` | your approved request is sent | validation result, changed entity IDs, and a read-back of exactly the fields that changed |
+
+Two things stay out of reach even after you approve: deleting and archiving
+entities. And new campaigns, ad groups and ads are created paused — switching
+them on is a separate, explicit step that names the entity.
+
 ## What makes these different
 
 - **Live-verified.** Every skill carries a "last verified" stamp against the
   pinned API version. The references document observed behavior — headers
   that get silently overwritten, enum combinations that validate, endpoints
   that do not exist — not marketing-page paraphrases.
-- **Safety-gated.** Reporting is read-only by default. Writes go through a
+- **Safety-gated.** Reporting is read-only by default, and the write path is
+  documented per platform rather than bolted on. Writes go through a
   three-mode contract (`report` / `draft` / `execute`) and a seven-point
   mutation gate: plan with IDs, explicit approval, ceilings, idempotence,
   read-back, rollback before apply. New entities are created paused;
@@ -122,7 +145,9 @@ Open:      waiting for your approval to execute
 - `sh` and `curl`. That is the whole dependency list: no packages, no
   runtime, no resident process.
 - API access and a credential for each platform you use (see
-  [Credentials](#credentials)). Start with one platform and read-only scope.
+  [Credentials](#credentials)). Start with one platform and read-only scope —
+  reads and writes are separate permissions on every platform, so a read-only
+  credential is a safe way in; writes need a role that allows them.
 
 ## Install
 
